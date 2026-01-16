@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+}
+
+input {
+  display: block;
+  margin: 6px 0;
+  padding: 6px;
+  background: black;
+  color: #00ff00;
+  border: 1px solid #00ff00;
+}
+
+button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #00ff00;
+  color: black;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:active {
+  background: #009900;
+}
+</style>
+</head>
+<body>
+
+<h3>送信</h3>
+
+<input id="name" placeholder="ニックネーム">
+<input id="msg" placeholder="メッセージ">
+
+<button onclick="send()">送信</button>
+
+<p id="status"></p>
+
+<script>
+function send(){
+  const name = document.getElementById("name").value || "名無し";
+  const msg  = document.getElementById("msg").value;
+
+  localStorage.setItem(
+    "hack_msg",
+    JSON.stringify({ name, msg })
+  );
+
+  document.getElementById("status").textContent = "送信完了";
+}
+</script>
+
+</body>
+</html>
